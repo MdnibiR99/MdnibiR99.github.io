@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nibir | WordPress Security Expert &amp; Web Developer in Dhaka</title>
+<meta name="description" content="MD. Ariful Islam (Nibir): WordPress security expert and web developer in Dhaka, Bangladesh. Hacked site cleanup, malware removal, hardening, speed and custom websites.">
+<link rel="canonical" href="https://mdnibir99.github.io/">
+<meta name="theme-color" content="#0e0f13">
+<meta name="author" content="MD. Ariful Islam (Nibir)">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nibir | WordPress Security Expert & Web Developer">
+<meta property="og:description" content="I clean hacked WordPress sites, lock them down, and build fast, secure websites. Based in Dhaka, working worldwide.">
+<meta property="og:url" content="https://mdnibir99.github.io/">
+<meta property="og:image" content="https://mdnibir99.github.io/assets/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/sora-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"MD. Ariful Islam","alternateName":["Nibir","MdnibiR99"],"jobTitle":"WordPress Security Expert & Web Developer","url":"https://mdnibir99.github.io/","image":"https://mdnibir99.github.io/assets/img/nibir.jpg","email":"mailto:mdnibir99@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"worksFor":{"@type":"Organization","name":"Spider Infotech Services","url":"https://spiderits.com"},"knowsAbout":["WordPress security","Malware removal","Website hardening","Web performance","Web development","Technical SEO"],"sameAs":["https://github.com/MdnibiR99","https://www.linkedin.com/in/mdnibir99/","https://www.facebook.com/mdnibir99","https://www.instagram.com/mdnibir99/","https://www.upwork.com/freelancers/~017eb4859777384379","https://www.fiverr.com/mdnibirislam"]}</script>
+<style>
+@font-face{font-family:Sora;src:url(assets/fonts/sora-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}@font-face{font-family:Sora;src:url(assets/fonts/sora-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}@font-face{font-family:Sora;src:url(assets/fonts/sora-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}@font-face{font-family:Manrope;src:url(assets/fonts/manrope-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:Manrope;src:url(assets/fonts/manrope-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}@font-face{font-family:Manrope;src:url(assets/fonts/manrope-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}@font-face{font-family:Manrope;src:url(assets/fonts/manrope-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--night:#0e0f13;--navy:#16181e;--navy2:#1d2028;--blue:#ff5a36;--sky:#ff7a52;--grad:linear-gradient(100deg,#ff4a2a,#ff8a5c);--ink:#ecebe6;--mute:#a3a29c;--line:rgba(236,235,230,.12);--ease:cubic-bezier(.22,.9,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--night);color:var(--ink);font-size:16.5px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* intro */
+#intro{display:none;position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 40%,#1f2129 0%,#0e0f13 62%,#08090b 100%);transition:opacity .7s var(--ease),visibility .7s}
+html.intro-on #intro{display:block}
+#intro.done{opacity:0;visibility:hidden}
+#intro canvas{width:100%;height:100%;display:block}
+#intro .sig{position:absolute;left:50%;bottom:14vh;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .8s var(--ease)}
+#intro .sig.on{opacity:1}
+#intro .sig b{display:block;font-family:Sora,sans-serif;font-size:clamp(28px,4vw,46px);letter-spacing:.04em;font-weight:700}
+#intro .sig span{font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+#skip{position:absolute;right:28px;bottom:26px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);background:none;border:0;cursor:pointer;font-family:inherit;padding:10px}
+#skip:hover,#skip:focus-visible{color:#fff}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding:18px 0;transition:background .3s,backdrop-filter .3s}
+header.solid{background:rgba(14,15,19,.75);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--grad);font-style:normal;color:#160c08;font-size:15px;font-weight:800}
+nav{margin-left:auto;display:flex;gap:26px;font-size:15px;font-weight:500}
+nav a{color:var(--mute);transition:color .2s}
+nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s var(--ease),box-shadow .2s}
+.btn-main{background:var(--grad);color:#160c08;box-shadow:0 14px 30px -12px rgba(255,90,54,.55)}
+.btn-main:hover{transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(236,235,230,.3);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+#heroWeb{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;padding-top:90px}
+.kicker{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--sky);font-weight:600}
+.word{font-family:Sora,sans-serif;font-size:clamp(84px,17vw,230px);line-height:.86;font-weight:800;letter-spacing:-.04em;margin:18px 0 26px;background:linear-gradient(180deg,#f4f3ee 40%,#b9b7af 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:560px;font-size:clamp(17px,1.6vw,20px);color:var(--ink);text-wrap:pretty}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.tags{position:absolute;right:max(4vw,calc((100vw - 1180px)/2));top:78px;z-index:2;display:flex;gap:22px}
+.tag{position:relative;display:flex;flex-direction:column;align-items:center;animation:sway 5s ease-in-out infinite;transform-origin:top center}
+.tag:nth-child(2){animation-delay:-1.2s}.tag:nth-child(3){animation-delay:-2.4s}.tag:nth-child(4){animation-delay:-3.6s}
+.tag .silk{width:1px;background:linear-gradient(#ff5a3600,#ff5a36)}
+.tag .card{writing-mode:vertical-rl;padding:18px 10px;border-radius:12px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(236,235,230,.22);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 40px -22px rgba(0,0,0,.6)}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.scrollhint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+
+/* thread spine */
+.story{position:relative}
+#spine{position:absolute;left:max(4vw,calc((100vw - 1180px)/2 - 40px));top:0;height:100%;width:2px;pointer-events:none}
+#spine path{stroke:url(#sg);stroke-width:2;fill:none}
+
+section{padding:120px 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:54px}
+.head h2{font-family:Sora,sans-serif;font-size:clamp(32px,4.4vw,54px);line-height:1.1;font-weight:700;text-wrap:balance}
+.head p{max-width:420px;color:var(--mute)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* work */
+.proj:last-child{margin-bottom:0}
+.proj{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;margin-bottom:110px}
+.proj:nth-child(even){grid-template-columns:1fr 1.15fr}
+.proj:nth-child(even) .shot{order:2}
+.shot{position:relative;border-radius:16px;padding:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.shot .bar{display:flex;gap:6px;padding:4px 6px 12px}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+.shot .scr{aspect-ratio:16/10;border-radius:10px;overflow:hidden;position:relative}
+.shot .web-corner{position:absolute;top:-38px;right:-30px;width:120px;opacity:.6}
+.meta{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--sky);font-weight:600}
+.proj h3{font-family:Sora,sans-serif;font-size:clamp(28px,3vw,40px);margin:10px 0 14px;line-height:1.15}
+.proj p{color:var(--mute);max-width:470px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.chip{padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:500;letter-spacing:.06em;border:1px solid rgba(236,235,230,.2);color:#d9d7d0}
+.more{font-weight:600;color:#fff;display:inline-flex;gap:10px;align-items:center}
+.more::after{content:"";width:34px;height:1px;background:var(--grad);transition:width .3s var(--ease)}
+.more:hover::after{width:56px}
+/* faux screens */
+.s1{background:linear-gradient(160deg,#16181e,#262932);padding:8% 7%}
+.s1 .t{width:62%;height:12%;border-radius:6px;background:linear-gradient(90deg,#fff,#c9d6ff);margin-bottom:5%}
+.s1 .u{width:44%;height:12%;border-radius:6px;background:var(--grad);margin-bottom:8%}
+.s1 .r{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.s1 .r b{height:52px;border-radius:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15)}
+.s2{background:linear-gradient(160deg,#fff4f6,#f3e7ff);padding:7%}
+.s2 .g{display:grid;grid-template-columns:repeat(4,1fr);gap:5%;height:100%}
+.s2 .g b{border-radius:8px;background:linear-gradient(180deg,#f1c7d5,#d9c2f5)}
+.s3{background:#121318;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:6%}
+.s3 b{border-radius:10px;background:rgba(255,90,54,.1);border:1px solid rgba(255,90,54,.35);display:grid;place-items:center;color:#ffb39c;font-size:20px}
+.s4{background:#0d1117;padding:6% 7%;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#8b949e;line-height:1.9}
+.s4 em{color:#79c0ff;font-style:normal}.s4 u{color:#a5d6ff;text-decoration:none}.s4 s{color:#ff7b72;text-decoration:none}
+.note{position:absolute;bottom:10px;right:12px;font-size:11px;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:3px 8px;border-radius:999px}
+.s2 .note{color:#6a4a66;background:rgba(255,255,255,.7)}
+
+/* profile */
+.prof{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 30%;filter:saturate(.9) contrast(1.05)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(14,15,19,.55))}
+.photo{aspect-ratio:1/1;border-radius:24px;background:linear-gradient(160deg,#262932,#16181e);border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.photo svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5;z-index:1}
+.prof h3{font-family:Sora,sans-serif;font-size:28px;line-height:1.25;margin-bottom:18px}
+.prof p{color:var(--mute);margin-bottom:16px;max-width:620px}
+.tl{margin-top:30px;border-left:1px solid var(--line);padding-left:26px}
+.tl div{position:relative;margin-bottom:24px}
+.tl div::before{content:"";position:absolute;left:-31px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 5px rgba(255,90,54,.14)}
+.tl b{display:block;color:#fff}.tl span{font-size:14px;color:var(--mute)}
+
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.skc{padding:28px 24px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:transform .3s var(--ease),border-color .3s}
+.skc:hover{transform:translateY(-4px);border-color:rgba(255,90,54,.5)}
+.skc .ic{width:46px;height:46px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#160c08;margin-bottom:18px}
+.skc h4{font-size:18px;margin-bottom:10px}
+.skc p{font-size:14.5px;color:var(--mute)}
+
+/* oss */
+.oss{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.repo{padding:22px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.repo b{display:block;font-size:15px;margin:6px 0 8px;color:#fff;word-break:break-word}
+.repo p{font-size:13.5px;color:var(--mute)}
+.repo small{font-size:12px;color:var(--sky);letter-spacing:.14em;text-transform:uppercase}
+
+/* contact */
+.contact{position:relative;border-radius:28px;padding:70px 6%;background:linear-gradient(160deg,#1d2028,#121318);border:1px solid var(--line);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact h2{font-family:Sora,sans-serif;font-size:clamp(32px,4vw,50px);line-height:1.1;margin-bottom:16px}
+.contact p{color:var(--mute)}
+.links{margin-top:26px;display:flex;flex-direction:column;gap:12px;font-weight:500}
+.links a{color:#d9d7d0}.links a:hover{color:#fff}
+form{display:grid;gap:14px}
+.fnote{font-size:13px;color:var(--mute)}
+input,textarea,select{width:100%;padding:15px 18px;border-radius:14px;border:1px solid rgba(236,235,230,.2);background:rgba(8,9,11,.55);color:#fff;font:inherit;font-size:15px}
+input::placeholder,textarea::placeholder{color:#7d7c77}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--sky);outline-offset:1px}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+ nav{display:none}
+ header .btn{margin-left:auto}
+ .kicker{letter-spacing:.18em;max-width:70%}
+ .tag .silk{height:30px!important}
+ .tags{right:4vw;gap:12px}.tag .card{font-size:10.5px;padding:12px 7px}
+ .tag:nth-child(n+3){display:none}
+ .proj,.proj:nth-child(even),.prof,.contact{grid-template-columns:1fr;gap:28px}
+ .proj:nth-child(even) .shot{order:0}
+ .sk,.oss{grid-template-columns:1fr 1fr}
+ section{padding:80px 0}
+ .head{flex-direction:column;align-items:start}
+ #spine{display:none}
+}
+@media (max-width:520px){.tags{display:none}.sk,.oss{grid-template-columns:1fr}.word{margin:14px 0 18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}#intro{display:none}}
+</style>
+</head>
+<body>
+
+<div id="intro" role="presentation">
+  <canvas id="introCv" aria-hidden="true"></canvas>
+  <div class="sig" id="sig"><b>MdnibiR99</b><span>Weaving secure websites</span></div>
+  <button id="skip" type="button">Skip &raquo;</button>
+</div>
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>N</i>Nibir</a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#profile">Profile</a><a href="#skills">Skills</a><a href="#code">Open source</a></nav>
+    <a class="btn btn-main" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <canvas id="heroWeb" aria-hidden="true"></canvas>
+  <div class="tags" aria-hidden="true">
+    <div class="tag"><div class="silk" style="height:120px"></div><div class="card">Malware removal</div></div>
+    <div class="tag"><div class="silk" style="height:190px"></div><div class="card">WordPress hardening</div></div>
+    <div class="tag"><div class="silk" style="height:90px"></div><div class="card">Speed tuning</div></div>
+    <div class="tag"><div class="silk" style="height:160px"></div><div class="card">Web development</div></div>
+  </div>
+  <div class="wrap">
+    <div class="kicker">WordPress security &amp; web development · Dhaka</div>
+    <h1 class="word">Nibir</h1>
+    <p class="lead">I clean hacked WordPress sites, lock them down so it does not happen again, and build fast websites that are safe from day one.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="#contact">Get a free security check</a>
+      <a class="btn btn-ghost" href="#work">See my work</a>
+    </div>
+  </div>
+  <div class="scrollhint">Scroll</div>
+</section>
+
+<div class="story">
+<svg id="spine" viewBox="0 0 2 1000" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a2a"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient></defs><path id="spinePath" d="M1 0 L1 1000"/></svg>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head reveal"><h2>Selected <span class="grad">work</span></h2><p>Real projects I built or run. More client case studies are added with each client's permission.</p></div>
+
+    <article class="proj reveal">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="scr s1"><div class="t"></div><div class="u"></div><div class="r"><b></b><b></b><b></b></div></div></div>
+      <div><div class="meta">Agency site · Dhaka</div><h3>Spider Infotech Services</h3><p>My company's WordPress site: services, pricing in Taka and Dollar, free tools, a game zone and an AI website builder, with hardening, security headers and speed tuning done in-house.</p><div class="chips"><span class="chip">WordPress</span><span class="chip">Security</span><span class="chip">Technical SEO</span><span class="chip">WooCommerce</span></div><a class="more" href="https://spiderits.com">Visit spiderits.com</a></div>
+    </article>
+
+    <article class="proj reveal">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="scr s2"><div class="g"><b></b><b></b><b></b><b></b></div></div></div>
+      <div><div class="meta">eCommerce · Fashion</div><h3>Style Vibes</h3><p>A women's fashion online store. I handle the tech and the marketing setup behind it.</p><div class="chips"><span class="chip">eCommerce</span><span class="chip">Store setup</span><span class="chip">Marketing</span></div><a class="more" href="https://stylevibes.store">Visit stylevibes.store</a></div>
+    </article>
+
+    <article class="proj reveal">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="scr s3"><b>♞</b><b>◆</b><b>✦</b><b>⬢</b><b>♜</b><b>●</b><b>▲</b><b>✚</b><b>◐</b><b>★</b></div></div>
+      <div><div class="meta">Open source · Games</div><h3>Spider ITS Fun Zone</h3><p>56 small browser games plus a 404-page game, written in plain JavaScript with no libraries. Nothing is sent anywhere; scores stay in the visitor's browser.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">WordPress</span><span class="chip">MIT license</span></div><a class="more" href="https://github.com/MdnibiR99/spiderits-fun-zone">View the code</a></div>
+    </article>
+
+    <article class="proj reveal">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="scr s4"><em>add_action</em>( <u>'send_headers'</u>, <s>function</s> () {<br>&nbsp;&nbsp;<em>header</em>( <u>'X-Content-Type-Options: nosniff'</u> );<br>&nbsp;&nbsp;<em>header</em>( <u>'Referrer-Policy: strict-origin'</u> );<br>&nbsp;&nbsp;<em>header</em>( <u>'X-Frame-Options: SAMEORIGIN'</u> );<br>} );</div></div>
+      <div><div class="meta">Open source · Security</div><h3>WP Security Headers</h3><p>A small WordPress plugin that adds sensible security headers, alongside my public hardening checklist and malware cleanup runbook.</p><div class="chips"><span class="chip">PHP</span><span class="chip">Security headers</span><span class="chip">Hardening</span></div><a class="more" href="https://github.com/MdnibiR99/wp-security-headers">View on GitHub</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="profile">
+  <div class="wrap prof">
+    <div class="photo reveal"><img src="assets/img/nibir.jpg" width="650" height="650" alt="MD. Ariful Islam (Nibir)" loading="lazy" decoding="async"><svg viewBox="0 0 400 500"><g stroke="#ff5a36" stroke-width="1" fill="none"><path d="M400 0 L200 250 M400 0 L260 300 M400 0 L330 330 M400 0 L120 170 M400 0 L170 80"/><path d="M300 125 Q320 160 340 200 M240 190 Q290 230 330 270 M190 240 Q260 300 310 330"/></g></svg></div>
+    <div class="reveal">
+      <div class="kicker">Profile</div>
+      <h3 style="margin-top:12px">MD. Ariful Islam, known as Nibir. Software engineer, security-minded builder, founder.</h3>
+      <p>I studied Computer Science and have been building and fixing websites since 2015. Most of my work today is WordPress: removing malware, closing the holes it came through, and making sites fast and stable.</p>
+      <p>I lead a small team at Spider Infotech Services and consult part-time on technology at Well IT &amp; Consultancy Ltd.</p>
+      <div class="tl">
+        <div><b>2015 · Spider Infotech Services</b><span>Founder &amp; Managing Director</span></div>
+        <div><b>2023 · Well IT &amp; Consultancy Ltd.</b><span>Technology Consultant (part-time)</span></div>
+        <div><b>Today</b><span>Taking WordPress security and web projects worldwide</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="head reveal"><h2>What I <span class="grad">do</span></h2><p>Four services, one goal: a site that stays up, stays clean and loads fast.</p></div>
+    <div class="sk">
+      <div class="skc reveal"><div class="ic">✚</div><h4>Malware removal</h4><p>Hacked site cleanup, backdoor search, blacklist and Search Console recovery.</p></div>
+      <div class="skc reveal"><div class="ic">◆</div><h4>Hardening</h4><p>Updates, login protection, security headers, file permissions and monitoring.</p></div>
+      <div class="skc reveal"><div class="ic">➜</div><h4>Speed</h4><p>Caching, image and font loading, Core Web Vitals fixes on real pages.</p></div>
+      <div class="skc reveal"><div class="ic">⬢</div><h4>Web development</h4><p>Custom WordPress, WooCommerce, static sites, hosting and technical SEO.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="code">
+  <div class="wrap">
+    <div class="head reveal"><h2>Open <span class="grad">source</span></h2><p>Public tools and guides on GitHub as MdnibiR99.</p></div>
+    <div class="oss">
+      <a class="repo reveal" href="https://github.com/MdnibiR99/wordpress-security-hardening-checklist"><small>Guide</small><b>wordpress-security-hardening-checklist</b><p>Step-by-step hardening checklist.</p></a>
+      <a class="repo reveal" href="https://github.com/MdnibiR99/wordpress-malware-cleanup-runbook"><small>Guide</small><b>wordpress-malware-cleanup-runbook</b><p>How I clean a hacked site.</p></a>
+      <a class="repo reveal" href="https://github.com/MdnibiR99/wp-security-headers"><small>Plugin</small><b>wp-security-headers</b><p>Security headers for WordPress.</p></a>
+      <a class="repo reveal" href="https://github.com/MdnibiR99/spiderits-fun-zone"><small>Games</small><b>spiderits-fun-zone</b><p>56 browser mini-games.</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div>
+        <h2>Site hacked or slow? <span class="grad">Let's fix it.</span></h2>
+        <p>Tell me your website and what is wrong. I reply with what I see and a clear quote.</p>
+        <div class="links">
+          <a href="mailto:mdnibir99@gmail.com">mdnibir99@gmail.com</a>
+          <a href="https://www.linkedin.com/in/mdnibir99/">LinkedIn · mdnibir99</a>
+          <a href="https://github.com/MdnibiR99">GitHub · MdnibiR99</a>
+          <a href="https://www.upwork.com/freelancers/~017eb4859777384379">Upwork</a>
+          <a href="https://www.fiverr.com/mdnibirislam">Fiverr</a>
+        </div>
+      </div>
+      <form id="cf">
+        <input id="f-name" placeholder="Your name" aria-label="Your name" required>
+        <input id="f-email" type="email" placeholder="Email" aria-label="Email" required>
+        <input id="f-site" placeholder="Website (https://...)" aria-label="Website">
+        <select id="f-need" aria-label="What do you need"><option>Malware removal</option><option>Hardening</option><option>Speed</option><option>New website</option></select>
+        <textarea id="f-msg" rows="4" placeholder="What is going on?" aria-label="Message"></textarea>
+        <p class="fnote">Opens your email app with the message ready to send. Or write to mdnibir99@gmail.com directly.</p>
+        <button class="btn btn-main" style="justify-content:center;border:0;cursor:pointer;font-family:inherit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 MD. Ariful Islam (Nibir) · Dhaka, Bangladesh</span><span>mdnibir.com</span></div></footer>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), ease=t=>1-Math.pow(1-t,3);
+
+/* ---------- web geometry ---------- */
+function makeWeb(cx,cy,R,spokes,rings,seed){
+  let s=seed;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
+  const ang=[];for(let i=0;i<spokes;i++)ang.push(i/spokes*Math.PI*2+(rnd()-.5)*.22);
+  const len=ang.map(()=>R*(.86+rnd()*.18));
+  const ringR=[];for(let j=1;j<=rings;j++)ringR.push(Math.pow(j/rings,1.08));
+  return {cx,cy,ang,len,ringR};
+}
+function pt(w,i,f,off){const a=w.ang[i%w.ang.length];const r=w.len[i%w.ang.length]*f;const o=off?off(a,r):[0,0];return [w.cx+Math.cos(a)*r+o[0],w.cy+Math.sin(a)*r+o[1]]}
+function drawWeb(ctx,w,pSpoke,pRing,opts){
+  const n=w.ang.length;ctx.lineCap='round';
+  // spokes
+  ctx.strokeStyle=opts.spoke;ctx.lineWidth=opts.lw;
+  for(let i=0;i<n;i++){const p=clamp(pSpoke*n*1.4-i*.4,0,1);if(!p)continue;const [x,y]=pt(w,i,ease(p),opts.off);ctx.beginPath();ctx.moveTo(w.cx,w.cy);ctx.lineTo(x,y);ctx.stroke();}
+  // rings as sagging arcs, drawn outer to inner
+  const total=w.ringR.length*n;const done=pRing*total;let k=0;
+  ctx.strokeStyle=opts.ring;
+  for(let j=w.ringR.length-1;j>=0;j--){const f=w.ringR[j];
+    for(let i=0;i<n;i++,k++){if(k>=done)return;const part=clamp(done-k,0,1);
+      const a=pt(w,i,f,opts.off),b=pt(w,i+1,f,opts.off);
+      const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;const cx=lerp(mx,w.cx,.12),cy=lerp(my,w.cy,.12);
+      ctx.beginPath();ctx.moveTo(a[0],a[1]);
+      if(part<1){const ex=lerp(a[0],b[0],part),ey=lerp(a[1],b[1],part);ctx.quadraticCurveTo(lerp(a[0],cx,part),lerp(a[1],cy,part),ex,ey)}else ctx.quadraticCurveTo(cx,cy,b[0],b[1]);
+      ctx.stroke();
+      if(opts.dew && (i*7+j*3)%11===0 && part===1){ctx.save();ctx.fillStyle='rgba(255,150,120,.95)';ctx.shadowColor='#ff5a36';ctx.shadowBlur=8;ctx.beginPath();ctx.arc(mx,my,1.6,0,7);ctx.fill();ctx.restore();ctx.strokeStyle=opts.ring}
+    }}
+}
+function drawSpider(ctx,x,y,s,t){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  ctx.strokeStyle='#d9d7d0';ctx.lineWidth=1.6;ctx.lineCap='round';
+  for(let side of [-1,1])for(let i=0;i<4;i++){const base=(-55+i*35)*Math.PI/180+Math.sin(t*6+i)*.05;const dir=side>0?base:Math.PI-base;const ax=Math.cos(dir),ay=Math.sin(dir);const kx=ax*11,ky=ay*11-7,fx=ax*22,fy=ay*22+4;ctx.beginPath();ctx.moveTo(side*2,1+i*1.5);ctx.quadraticCurveTo(kx*.6,ky,kx,ky);ctx.quadraticCurveTo(kx+ax*5,ky,fx,fy);ctx.stroke()}
+  const g=ctx.createRadialGradient(-2,-3,1,0,0,10);g.addColorStop(0,'#ff8a5c');g.addColorStop(1,'#8f1d0c');
+  ctx.fillStyle=g;ctx.shadowColor='#ff5a36';ctx.shadowBlur=16;
+  ctx.beginPath();ctx.ellipse(0,7,7,9,0,0,7);ctx.fill();
+  ctx.beginPath();ctx.ellipse(0,-5,4.6,4.4,0,0,7);ctx.fill();
+  ctx.restore();
+}
+
+/* ---------- intro ---------- */
+const intro=document.getElementById('intro');
+function endIntro(){intro.classList.add('done');try{sessionStorage.setItem('introSeen','1')}catch(e){}}
+let seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
+if(reduce||seen||location.hash==='#nointro'){intro.classList.add('done')}else{
+  document.documentElement.classList.add('intro-on');
+  const cv=document.getElementById('introCv'),ctx=cv.getContext('2d');let W,H,dpr,web;
+  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);web=makeWeb(W/2,H*.44,Math.min(W,H)*.36,14,9,7)};
+  size();addEventListener('resize',size);
+  const T0=performance.now(), TT=0;
+  document.getElementById('skip').onclick=endIntro;
+  addEventListener('keydown',e=>{if(e.key==='Escape')endIntro()});
+  const frame=now=>{
+    const t=TT||(now-T0)/1000;ctx.clearRect(0,0,W,H);
+    // stars
+    ctx.fillStyle='rgba(236,235,230,.28)';for(let i=0;i<70;i++){const x=(i*397)%W,y=(i*211)%H;ctx.fillRect(x,y,1,1)}
+    const pDrop=clamp(t/1.1,0,1),pSpoke=clamp((t-.9)/1.0,0,1),pRing=clamp((t-1.7)/1.7,0,1);
+    // drop line + spider
+    const sy=lerp(-30,web.cy,ease(pDrop));
+    ctx.strokeStyle='rgba(236,235,230,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(web.cx,0);ctx.lineTo(web.cx,sy);ctx.stroke();
+    ctx.save();ctx.shadowColor='rgba(255,255,255,.35)';ctx.shadowBlur=6;
+    drawWeb(ctx,web,pSpoke,pRing,{spoke:'rgba(236,235,230,.7)',ring:'rgba(220,218,210,.5)',lw:1.1,dew:true});
+    ctx.restore();
+    // spider rides the ring being drawn
+    let spx=web.cx,spy=sy;
+    if(pRing>0&&pRing<1){const n=web.ang.length,total=web.ringR.length*n,k=pRing*total,j=web.ringR.length-1-Math.floor(k/n),i=Math.floor(k%n)+(k%1);const f=web.ringR[clamp(j,0,web.ringR.length-1)];const a=lerp(web.ang[Math.floor(i)%n],web.ang[(Math.floor(i)+1)%n]+(Math.floor(i)+1===n?Math.PI*2:0),i%1);spx=web.cx+Math.cos(a)*web.len[Math.floor(i)%n]*f;spy=web.cy+Math.sin(a)*web.len[Math.floor(i)%n]*f}
+    else if(pRing>=1){spx=web.cx;spy=web.cy}
+    drawSpider(ctx,spx,spy,1.15,t);
+    if(t>3.3)document.getElementById('sig').classList.add('on');
+    if(!TT&&t>4.6){endIntro();return}
+    requestAnimationFrame(frame);
+  };requestAnimationFrame(frame);
+}
+
+/* ---------- hero web (reacts to cursor) ---------- */
+const hc=document.getElementById('heroWeb'),hx=hc.getContext('2d');let hw,hh,hweb,mx=-999,my=-999,tmx=-999,tmy=-999;
+const hsize=()=>{const d=Math.min(devicePixelRatio||1,2);hw=hc.clientWidth;hh=hc.clientHeight;hc.width=hw*d;hc.height=hh*d;hx.setTransform(d,0,0,d,0,0);const R=Math.max(hw,hh)*.55;hweb=makeWeb(hw*.86,hh*.1,R,16,11,3)};
+hsize();addEventListener('resize',hsize);
+addEventListener('pointermove',e=>{tmx=e.clientX;tmy=e.clientY});
+const off=(a,r)=>{const x=hweb.cx+Math.cos(a)*r,y=hweb.cy+Math.sin(a)*r;const dx=x-mx,dy=y-my,d=Math.hypot(dx,dy);if(d>160||d===0)return[0,0];const f=(1-d/160)*18;return[dx/d*f,dy/d*f]};
+const htick=()=>{mx=lerp(mx,tmx,.12);my=lerp(my,tmy,.12);hx.clearRect(0,0,hw,hh);
+  drawWeb(hx,hweb,1,1,{spoke:'rgba(236,235,230,.12)',ring:'rgba(236,235,230,.08)',lw:1,off:reduce?null:off,dew:true});
+  if(!reduce)requestAnimationFrame(htick)};htick();
+
+/* ---------- nav, reveals, spine ---------- */
+document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const g=i=>document.getElementById(i).value.trim();const body=`Name: ${g('f-name')}\nEmail: ${g('f-email')}\nWebsite: ${g('f-site')}\nNeed: ${g('f-need')}\n\n${g('f-msg')}`;location.href='mailto:mdnibir99@gmail.com?subject='+encodeURIComponent('Website help: '+g('f-need'))+'&body='+encodeURIComponent(body)});
+const hdr=document.getElementById('hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const sp=document.getElementById('spinePath'),story=document.querySelector('.story');
+sp.style.strokeDasharray=1000;
+const spine=()=>{const r=story.getBoundingClientRect();const p=clamp((innerHeight*.6-r.top)/r.height,0,1);sp.style.strokeDashoffset=1000-1000*p};
+addEventListener('scroll',spine,{passive:true});spine();
+})();
+</script>
+</body>
+</html>
