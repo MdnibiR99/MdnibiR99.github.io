@@ -161,6 +161,45 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--sky);outline-off
 footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
+
+/* ---- interactive layer ---- */
+#motes{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+.tag{animation:none!important}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>i{display:inline-block;font-style:normal;transform:translateY(105%);transition:transform .9s var(--ease)}
+.in .w>i{transform:none}
+#rig{position:fixed;top:0;right:26px;z-index:15;width:40px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;pointer-events:none;opacity:0;transition:opacity .6s}
+#rig.show{opacity:1}
+#rig .thr{width:1px;height:60px;background:linear-gradient(rgba(236,235,230,.08),rgba(236,235,230,.75))}
+#rig .bug{position:relative;pointer-events:auto;background:none;border:0;cursor:pointer;width:40px;height:44px;margin-top:-6px;padding:0}
+#rig .bug svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px rgba(255,90,54,.55))}
+#rig .lg{transform-box:fill-box}
+#rig .L .lg{transform-origin:100% 0}#rig .R .lg{transform-origin:0 0}
+#rig.walk .lg{animation:leg .22s ease-in-out infinite alternate}
+#rig.walk .lg:nth-child(even){animation-delay:-.11s}
+@keyframes leg{to{transform:rotate(9deg)}}
+#rig .tip{position:absolute;right:46px;top:12px;white-space:nowrap;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(14,15,19,.85);border:1px solid var(--line);color:#fff;opacity:0;transform:translateX(6px);transition:.25s var(--ease);pointer-events:none}
+#rig .bug:hover .tip,#rig .bug:focus-visible .tip{opacity:1;transform:none}
+.hint{margin-top:18px;font-size:13px;color:var(--mute);display:none}
+@media (pointer:fine){.hint{display:block}}
+.shot{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);transform-style:preserve-3d}
+.shot::before{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;z-index:3;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.09),transparent 45%);opacity:var(--go,0);transition:opacity .3s}
+.btn{will-change:transform}
+.sk{position:relative}
+.skweb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2;opacity:.8}
+.skweb path{fill:none;stroke:rgba(255,122,82,.7);stroke-width:1.2;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw .6s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.skc{position:relative;z-index:1;background:rgba(22,24,30,.82)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.stats div{padding:18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.stats b{display:block;font-family:Sora,sans-serif;font-size:34px;line-height:1.1;color:#fff}
+.stats b::after{content:attr(data-s);color:var(--sky)}
+.stats span{font-size:13.5px;color:var(--mute)}
+.links2{display:flex;gap:22px;flex-wrap:wrap}
+@media (max-width:900px){#rig{right:12px;transform:scale(.8)}.stats{grid-template-columns:1fr 1fr 1fr}.stats b{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.w>i{transform:none}#rig{display:none}}
+
 @media (max-width:900px){
  nav{display:none}
  header .btn{margin-left:auto}
@@ -187,6 +226,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <button id="skip" type="button">Skip &raquo;</button>
 </div>
 
+<canvas id="motes" aria-hidden="true"></canvas>
+<div id="rig"><div class="thr"></div><button class="bug" type="button" aria-label="Back to top"><span class="tip">Back to top</span><svg viewBox="0 0 40 44" aria-hidden="true"><defs><radialGradient id="bg1" cx="40%" cy="35%"><stop offset="0" stop-color="#ff9a74"/><stop offset="1" stop-color="#9a1f0d"/></radialGradient></defs><g stroke="#d9d7d0" stroke-width="1.4" fill="none" stroke-linecap="round"><g class="L"><path class="lg" d="M17 18 Q8 9 3 15"/><path class="lg" d="M17 20 Q6 15 1 22"/><path class="lg" d="M17 22 Q6 24 3 32"/><path class="lg" d="M17 24 Q9 31 6 39"/></g><g class="R"><path class="lg" d="M23 18 Q32 9 37 15"/><path class="lg" d="M23 20 Q34 15 39 22"/><path class="lg" d="M23 22 Q34 24 37 32"/><path class="lg" d="M23 24 Q31 31 34 39"/></g></g><ellipse cx="20" cy="29" rx="7" ry="9" fill="url(#bg1)"/><circle cx="20" cy="16.5" r="4.6" fill="url(#bg1)"/><circle cx="18.4" cy="15.6" r=".9" fill="#fff"/><circle cx="21.6" cy="15.6" r=".9" fill="#fff"/></svg></button></div>
 <header id="hdr">
   <div class="wrap">
     <a class="logo" href="#top"><i>N</i>Nibir</a>
@@ -212,6 +253,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a class="btn btn-main" href="#contact">Get a free security check</a>
       <a class="btn btn-ghost" href="#work">See my work</a>
     </div>
+    <p class="hint">Tip: click anywhere up here to shoot a web.</p>
   </div>
   <div class="scrollhint">Scroll</div>
 </section>
@@ -235,7 +277,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
     <article class="proj reveal">
       <div class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="scr s3"><b>♞</b><b>◆</b><b>✦</b><b>⬢</b><b>♜</b><b>●</b><b>▲</b><b>✚</b><b>◐</b><b>★</b></div></div>
-      <div><div class="meta">Open source · Games</div><h3>Spider ITS Fun Zone</h3><p>56 small browser games plus a 404-page game, written in plain JavaScript with no libraries. Nothing is sent anywhere; scores stay in the visitor's browser.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">WordPress</span><span class="chip">MIT license</span></div><a class="more" href="https://github.com/MdnibiR99/spiderits-fun-zone">View the code</a></div>
+      <div><div class="meta">Open source · Games</div><h3>Spider ITS Fun Zone</h3><p>56 small browser games plus a 404-page game, written in plain JavaScript with no libraries. Nothing is sent anywhere; scores stay in the visitor's browser.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">WordPress</span><span class="chip">MIT license</span></div><div class="links2"><a class="more" href="https://spiderits.com/fun/">Play the games</a><a class="more" href="https://github.com/MdnibiR99/spiderits-fun-zone">View the code</a></div></div>
     </article>
 
     <article class="proj reveal">
@@ -258,6 +300,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div><b>2023 · Well IT &amp; Consultancy Ltd.</b><span>Technology Consultant (part-time)</span></div>
         <div><b>Today</b><span>Taking WordPress security and web projects worldwide</span></div>
       </div>
+      <div class="stats"><div><b data-n="11" data-s="+">11</b><span>years building websites</span></div><div><b data-n="56" data-s="">56</b><span>browser games shipped</span></div><div><b data-n="4" data-s="">4</b><span>open source repos</span></div></div>
     </div>
   </div>
 </section>
@@ -265,7 +308,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="skills">
   <div class="wrap">
     <div class="head reveal"><h2>What I <span class="grad">do</span></h2><p>Four services, one goal: a site that stays up, stays clean and loads fast.</p></div>
-    <div class="sk">
+    <div class="sk"><svg class="skweb" aria-hidden="true"></svg>
       <div class="skc reveal"><div class="ic">✚</div><h4>Malware removal</h4><p>Hacked site cleanup, backdoor search, blacklist and Search Console recovery.</p></div>
       <div class="skc reveal"><div class="ic">◆</div><h4>Hardening</h4><p>Updates, login protection, security headers, file permissions and monitoring.</p></div>
       <div class="skc reveal"><div class="ic">➜</div><h4>Speed</h4><p>Caching, image and font loading, Core Web Vitals fixes on real pages.</p></div>
@@ -397,10 +440,15 @@ if(reduce||seen||location.hash==='#nointro'){intro.classList.add('done')}else{
 const hc=document.getElementById('heroWeb'),hx=hc.getContext('2d');let hw,hh,hweb,mx=-999,my=-999,tmx=-999,tmy=-999;
 const hsize=()=>{const d=Math.min(devicePixelRatio||1,2);hw=hc.clientWidth;hh=hc.clientHeight;hc.width=hw*d;hc.height=hh*d;hx.setTransform(d,0,0,d,0,0);const R=Math.max(hw,hh)*.55;hweb=makeWeb(hw*.86,hh*.1,R,16,11,3)};
 hsize();addEventListener('resize',hsize);
-addEventListener('pointermove',e=>{tmx=e.clientX;tmy=e.clientY});
+addEventListener('pointermove',e=>{const r=hc.getBoundingClientRect();tmx=e.clientX-r.left;tmy=e.clientY-r.top});
+const shots=[];document.querySelector('.hero').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=hc.getBoundingClientRect();shots.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()});if(shots.length>8)shots.shift()});
 const off=(a,r)=>{const x=hweb.cx+Math.cos(a)*r,y=hweb.cy+Math.sin(a)*r;const dx=x-mx,dy=y-my,d=Math.hypot(dx,dy);if(d>160||d===0)return[0,0];const f=(1-d/160)*18;return[dx/d*f,dy/d*f]};
 const htick=()=>{mx=lerp(mx,tmx,.12);my=lerp(my,tmy,.12);hx.clearRect(0,0,hw,hh);
   drawWeb(hx,hweb,1,1,{spoke:'rgba(236,235,230,.12)',ring:'rgba(236,235,230,.08)',lw:1,off:reduce?null:off,dew:true});
+  const now=performance.now();
+  for(let i=shots.length-1;i>=0;i--){const sh=shots[i],age=(now-sh.t)/1000,pr=ease(clamp(age/.28,0,1)),al=age<1.4?1:Math.max(0,1-(age-1.4)/1.6);if(al<=0){shots.splice(i,1);continue}
+    const ex=lerp(hweb.cx,sh.x,pr),ey=lerp(hweb.cy,sh.y,pr);hx.strokeStyle=`rgba(236,235,230,${.75*al})`;hx.lineWidth=1.2;hx.beginPath();hx.moveTo(hweb.cx,hweb.cy);hx.quadraticCurveTo(lerp(hweb.cx,ex,.5),lerp(hweb.cy,ey,.5)+18*pr,ex,ey);hx.stroke();
+    if(pr>=1){const sp=Math.min(1,(age-.28)/.25);hx.strokeStyle=`rgba(255,122,82,${.85*al})`;for(let k=0;k<8;k++){const a=k/8*Math.PI*2;hx.beginPath();hx.moveTo(sh.x,sh.y);hx.lineTo(sh.x+Math.cos(a)*16*sp,sh.y+Math.sin(a)*16*sp);hx.stroke()}hx.strokeStyle=`rgba(236,235,230,${.5*al})`;hx.beginPath();hx.arc(sh.x,sh.y,9*sp,0,7);hx.stroke()}}
   if(!reduce)requestAnimationFrame(htick)};htick();
 
 /* ---------- nav, reveals, spine ---------- */
@@ -412,6 +460,61 @@ const sp=document.getElementById('spinePath'),story=document.querySelector('.sto
 sp.style.strokeDasharray=1000;
 const spine=()=>{const r=story.getBoundingClientRect();const p=clamp((innerHeight*.6-r.top)/r.height,0,1);sp.style.strokeDashoffset=1000-1000*p};
 addEventListener('scroll',spine,{passive:true});spine();
+
+/* ---------- interactive layer ---------- */
+const fine=matchMedia('(pointer:fine)').matches;
+// word-by-word heading reveal
+const splitWords=el=>{const out=[];let k=0;[...el.childNodes].forEach(n=>{if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){out.push(document.createTextNode(' '));return}const w=document.createElement('span');w.className='w';const i=document.createElement('i');i.style.transitionDelay=(k++*70)+'ms';i.textContent=t;w.appendChild(i);out.push(w)})}else{const w=document.createElement('span');w.className='w';const i=document.createElement('i');i.style.transitionDelay=(k++*70)+'ms';i.appendChild(n.cloneNode(true));w.appendChild(i);out.push(w)}});el.replaceChildren(...out)};
+if(!reduce)document.querySelectorAll('.head h2,.proj h3,.contact h2').forEach(splitWords);
+
+// count-up stats
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.n;if(reduce){el.textContent=n;return}const t0=performance.now();const step=now=>{const p=clamp((now-t0)/1200,0,1);el.textContent=Math.round(n*ease(p));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll('.stats b').forEach(b=>{if(!reduce)b.textContent='0';cio.observe(b)});
+
+// tilt cards + magnetic buttons (mouse only)
+if(fine&&!reduce){
+  document.querySelectorAll('.shot').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',((x-.5)*10)+'deg');c.style.setProperty('--rx',((.5-y)*8)+'deg');c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%');c.style.setProperty('--go',1)});c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');c.style.setProperty('--go',0)})});
+  document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
+}
+
+// skills: silk threads connect the hovered service to the others
+const sk=document.querySelector('.sk'),skw=sk.querySelector('.skweb');
+const link=card=>{const R=sk.getBoundingClientRect(),c=i=>{const r=i.querySelector('.ic').getBoundingClientRect();return[r.left-R.left+r.width/2,r.top-R.top+r.height/2]};const a=c(card);skw.innerHTML=[...sk.querySelectorAll('.skc')].filter(x=>x!==card).map(o=>{const b=c(o),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2+Math.abs(a[0]-b[0])*.12+24,len=Math.hypot(b[0]-a[0],b[1]-a[1])*1.2;return`<path style="--len:${len}" d="M${a[0]} ${a[1]} Q${mx} ${my} ${b[0]} ${b[1]}"/>`}).join('')};
+sk.querySelectorAll('.skc').forEach(c=>{c.addEventListener('pointerenter',()=>link(c));c.addEventListener('focusin',()=>link(c))});
+sk.addEventListener('pointerleave',()=>{skw.innerHTML=''});
+
+// hanging tags swing when the cursor brushes them
+const tags=[...document.querySelectorAll('.tag')].map((el,i)=>({el,card:el.querySelector('.card'),th:0,om:0,ph:i*1.7}));
+addEventListener('pointermove',e=>{tags.forEach(g=>{const r=g.card.getBoundingClientRect();if(!r.width)return;const d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));if(d<150)g.om+=(e.movementX||0)*.0022*(1-d/150)})},{passive:true});
+
+// drifting silk motes, pushed by scrolling
+const mc=document.getElementById('motes'),mx2=mc.getContext('2d');let MW,MH;const motes=[];
+const msize=()=>{const d=Math.min(devicePixelRatio||1,2);MW=innerWidth;MH=innerHeight;mc.width=MW*d;mc.height=MH*d;mx2.setTransform(d,0,0,d,0,0)};msize();addEventListener('resize',msize);
+for(let i=0;i<(innerWidth<700?12:24);i++)motes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.6+Math.random()*1.4,vy:.12+Math.random()*.25,ph:Math.random()*6.3,hot:Math.random()<.18,len:2+Math.random()*6});
+
+// spider on a silk thread: scroll progress, swings with scroll speed, click for top
+const rig=document.getElementById('rig'),thr=rig.querySelector('.thr'),bug=rig.querySelector('.bug');
+bug.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+let th=0,om=0,L=56,lastY=scrollY;
+addEventListener('pointermove',e=>{const r=bug.getBoundingClientRect();const d=Math.hypot(e.clientX-(r.left+20),e.clientY-(r.top+22));if(d<70)om+=(e.movementX||0)*.0016*(1-d/70)},{passive:true});
+const loop=now=>{
+  const t=now/1000,vel=scrollY-lastY;lastY=scrollY;
+  // spider
+  if(intro.classList.contains('done'))rig.classList.add('show');
+  const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=clamp(scrollY/max,0,1);
+  const target=56+p*(innerHeight*.66);L+=(target-L)*.1;rig.classList.toggle('walk',Math.abs(target-L)>1.2);
+  om+=clamp(vel,-80,80)*.0007;om+=-th*.018;om*=.95;th=clamp(th+om,-.7,.7);
+  rig.style.transform=`rotate(${th}rad)${innerWidth<=900?' scale(.8)':''}`;thr.style.height=L+'px';
+  // tags
+  tags.forEach(g=>{const idle=Math.sin(t*.9+g.ph)*.018;g.om+=(idle-g.th)*.025;g.om*=.955;g.th=clamp(g.th+g.om,-.5,.5);g.el.style.transform=`rotate(${g.th}rad)`});
+  // motes
+  mx2.clearRect(0,0,MW,MH);
+  motes.forEach(m=>{m.y+=m.vy-vel*.18;m.x+=Math.sin(t*.6+m.ph)*.25;if(m.y>MH+20){m.y=-20;m.x=Math.random()*MW}if(m.y<-24){m.y=MH+18;m.x=Math.random()*MW}
+    mx2.strokeStyle=m.hot?'rgba(255,122,82,.4)':'rgba(236,235,230,.16)';mx2.lineWidth=m.r*.6;mx2.beginPath();mx2.moveTo(m.x,m.y);mx2.lineTo(m.x+Math.sin(t+m.ph)*3,m.y-m.len);mx2.stroke();
+    mx2.fillStyle=m.hot?'rgba(255,140,100,.75)':'rgba(236,235,230,.35)';mx2.beginPath();mx2.arc(m.x,m.y,m.r,0,7);mx2.fill()});
+  requestAnimationFrame(loop)};
+if(!reduce)requestAnimationFrame(loop);
+
 })();
 </script>
 </body>
